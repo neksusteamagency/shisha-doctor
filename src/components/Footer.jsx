@@ -11,7 +11,7 @@ export default function Footer() {
           <p><a href={store.instagram} target="_blank" rel="noreferrer">Instagram</a></p>
         </div>
       </div>
-      <p className="fine">Tobacco products are for adults of legal smoking age only.</p>
+      <p className="fine">Herbal tobacco and vape products are for adults of legal age only. Delivery is available in Scarborough only.</p>
     </footer>
   )
 }

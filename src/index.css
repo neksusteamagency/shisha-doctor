@@ -46,7 +46,8 @@ input[type=search]:focus{border-color:var(--gold);outline:none}
 .price{color:#8a6d22;font-weight:600}
 .thumb{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(200,162,74,.5);overflow:hidden}
 .thumb span{font:italic 500 1.4rem 'Cormorant Garamond',serif;color:var(--gold2);opacity:.8}
-.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb img{width:100%;height:calc(100% - 80px);align-self:start;object-fit:cover}
+.thumb.big img{height:calc(100% - 100px)}
 .tag{position:absolute;top:12px;left:12px;padding:3px 12px;background:var(--gold);color:var(--navy);font-style:normal;font-size:.8rem;font-weight:600}
 .empty{padding:40px 0;opacity:.7}
 
@@ -94,3 +95,58 @@ select:focus{border-color:var(--gold);outline:none}
   .modal{grid-template-columns:1fr;padding:24px}
   .tools,input[type=search],select{width:100%}
 }
+
+/* phase 3: cart, prices */
+.price s{opacity:.5;font-weight:400;margin-left:8px}
+.off{font-style:normal;font-size:.8rem;background:var(--navy);color:var(--gold2);padding:2px 8px;margin-left:8px}
+.add{margin-top:10px;width:100%;padding:10px;border:1px solid var(--navy);background:transparent;color:var(--navy);font:inherit;font-weight:500;cursor:pointer;transition:all .2s}
+.add:hover{background:var(--navy);color:var(--gold2)}
+.add.solid{width:auto;margin:0;padding:14px 30px;background:var(--gold);border-color:var(--gold)}
+.add.solid:hover{background:var(--gold2);border-color:var(--gold2);color:var(--navy)}
+.info .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--gold2)}
+
+.actions{display:flex;align-items:center;gap:8px}
+.cartbtn{display:flex;align-items:center;gap:8px;padding:8px 16px;background:transparent;border:1px solid var(--gold);color:var(--gold2);font:inherit;cursor:pointer;border-radius:2px;transition:all .2s}
+.cartbtn:hover{background:var(--gold);color:var(--navy)}
+.cartbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:.8rem}
+.cartbtn:hover b{background:var(--navy);color:var(--gold2)}
+
+.backdrop.side{place-items:stretch end;padding:0}
+.drawer{width:min(440px,100%);height:100%;overflow:auto;padding:24px;background:var(--ivory);border-left:3px solid var(--gold);animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.d-head h3{font-size:2rem}
+.d-head .close{position:static}
+.lines{list-style:none;padding:0;display:grid;gap:14px;margin-bottom:10px}
+.lines li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mini{width:64px;height:64px;background:var(--navy);overflow:hidden}
+.mini img{width:100%;height:100%;object-fit:cover}
+.l-info{display:flex;flex-direction:column;gap:2px;font-size:.95rem}
+.l-info span{opacity:.65;font-size:.85rem}
+.qty{display:flex;align-items:center;gap:10px;margin-top:4px}
+.qty button{width:28px;height:28px;border:1px solid var(--navy);background:transparent;cursor:pointer;font-size:1rem;color:var(--navy)}
+.qty button:hover{border-color:var(--gold);background:var(--gold)}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;opacity:.7}
+.totals{margin:18px 0 12px;display:grid;gap:6px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-weight:600;font-size:1.15rem;border-top:1px solid var(--line);padding-top:8px}
+.note{padding:12px 14px;background:#fff;border-left:3px solid var(--gold);font-size:.92rem;margin-bottom:18px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-weight:500;font-size:.92rem}
+.form input:not([type=checkbox]),.form textarea{padding:12px;border:1px solid var(--line);border-radius:2px;background:#fff;font:inherit}
+.form input:focus,.form textarea:focus{border-color:var(--gold);outline:none}
+.form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.form .check input{margin-top:5px;accent-color:var(--navy)}
+.form .btn{border:0;cursor:pointer;font:inherit;font-weight:600;text-align:center}
+.form .btn:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:760px){.cartbtn{padding:6px 12px}}
+
+/* phase 4: sold out, gallery */
+.tag.out{background:var(--navy);color:var(--gold2);border:1px solid var(--gold)}
+.add:disabled{opacity:.45;cursor:not-allowed;background:transparent;color:var(--navy)}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{width:56px;height:56px;padding:0;border:2px solid transparent;background:var(--navy);cursor:pointer;overflow:hidden}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}

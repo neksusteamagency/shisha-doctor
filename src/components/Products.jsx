@@ -1,20 +1,23 @@
 import { useMemo, useState } from 'react'
-import { categories, products } from '../data/products'
+import { categories } from '../data/products'
+import { unit } from '../utils'
+import Pic from './Pic'
+import Price from './Price'
+import AddBtn from './AddBtn'
 
 const sorts = {
   featured: () => 0,
-  low: (a, b) => a.price - b.price,
-  high: (a, b) => b.price - a.price,
+  low: (a, b) => unit(a) - unit(b),
+  high: (a, b) => unit(b) - unit(a),
   name: (a, b) => a.name.localeCompare(b.name),
 }
 
-export default function Products({ active, onPick, onOpen }) {
+export default function Products({ products, loading, error, active, onPick, onOpen, onAdd }) {
   const [q, setQ] = useState('')
   const [sort, setSort] = useState('featured')
   const list = useMemo(() => products
     .filter(p => (active === 'all' || p.category === active) && p.name.toLowerCase().includes(q.trim().toLowerCase()))
-    .sort(sorts[sort]), [active, q, sort])
-  const label = id => categories.find(c => c.id === id)?.name
+    .sort(sorts[sort]), [products, active, q, sort])
 
   return (
     <section className="section" id="products">
@@ -35,16 +38,19 @@ export default function Products({ active, onPick, onOpen }) {
           <button key={c.id} className={active === c.id ? 'on' : ''} onClick={() => onPick(c.id)}>{c.name}</button>
         ))}
       </div>
-      {list.length === 0 ? <p className="empty">No products match. Try another word or category.</p> : (
+      {loading ? <p className="empty">Loading products…</p>
+        : error ? <p className="empty">Products could not be loaded. Please refresh the page.</p>
+        : list.length === 0 ? <p className="empty">No products match. Try another word or category.</p> : (
         <div className="grid">
           {list.map(p => (
             <article className="card" key={p.id} tabIndex={0} onClick={() => onOpen(p)} onKeyDown={e => e.key === 'Enter' && onOpen(p)}>
               <div className="thumb">
-                {p.image ? <img src={p.image} alt={p.name} /> : <span>{label(p.category)}</span>}
-                {p.tag && <em className="tag">{p.tag}</em>}
+                <Pic p={p} />
+                {p.soldOut ? <em className="tag out">Sold out</em> : p.tag && <em className="tag">{p.tag}</em>}
               </div>
               <h3>{p.name}</h3>
-              <p className="price">${p.price}</p>
+              <Price p={p} />
+              <AddBtn disabled={p.soldOut} onAdd={() => onAdd(p.id)} />
             </article>
           ))}
         </div>
