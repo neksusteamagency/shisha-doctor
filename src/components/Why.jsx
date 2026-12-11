@@ -1,5 +1,5 @@
 const items = [
-  ['The full range in one place', 'Shisha, hoses, bowls, herbal tobacco, charcoal, vapes and foil, so one order covers the whole setup.'],
+  ['The full range in one place', 'Shisha, hoses, bowls, herbal tobacco, charcoal and foil, so one order covers the whole setup.'],
   ['Advice from people who smoke shisha', 'Not sure which hose or bowl fits? Ask, and we will point you to the right one.'],
   ['Delivery in Scarborough', 'Flat $15 delivery. Fill your cart, send the order on WhatsApp and we confirm with you.'],
 ]

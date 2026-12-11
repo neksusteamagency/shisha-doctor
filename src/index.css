@@ -150,3 +150,14 @@ select:focus{border-color:var(--gold);outline:none}
 .thumbs button{width:56px;height:56px;padding:0;border:2px solid transparent;background:var(--navy);cursor:pointer;overflow:hidden}
 .thumbs button.on{border-color:var(--gold)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+
+.age{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(5,10,25,.96)}
+.age-box{width:min(440px,100%);display:grid;gap:16px;padding:36px 32px;text-align:center;background:var(--navy);color:#fff;border:1px solid var(--gold);border-top-width:3px}
+.age-box h2{font-size:2.4rem;color:var(--gold)}
+.age-box p{opacity:.8}
+.age-check{display:flex;gap:10px;align-items:flex-start;text-align:left;cursor:pointer}
+.age-check input{margin-top:5px;accent-color:var(--gold)}
+.age-box .btn{border:0;cursor:pointer;font:inherit;font-weight:600}
+.age-box .btn:disabled{opacity:.4;cursor:not-allowed}
+.age-exit{font-size:.9rem;opacity:.7;text-decoration:underline}

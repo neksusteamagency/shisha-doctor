@@ -6,5 +6,4 @@ export const categories = [
   { id: 'herbal', name: 'Herbal tobacco', note: 'Large boxes and small packs' },
   { id: 'charcoal', name: 'Charcoal', note: 'Natural and scented' },
   { id: 'accessories', name: 'Foil & accessories', note: 'Foil, tongs, brushes, trays' },
-  { id: 'vapes', name: 'Vapes', note: '12K and 60K puffs' },
 ]

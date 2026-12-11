@@ -6,7 +6,6 @@ const intro = {
   herbal: 'Herbal shisha tobacco with a smooth, full flavour.',
   charcoal: 'Charcoal that lights easily and burns long and clean.',
   accessories: 'A handy accessory for every session.',
-  vapes: 'A disposable vape with a smooth draw and a long-lasting battery.',
 }
 
 const flavors = ['Double Apple', 'Mint', 'Grape', 'Watermelon', 'Blueberry', 'Peach', 'Lemon Mint', 'Pineapple']
@@ -40,10 +39,6 @@ const rows = {
   accessories: [
     ['Heavy-Duty Foil, 50 sheets', 5], ['Pre-Cut Foil, 100 sheets', 8], ['Gold Tongs', 12], ['Cleaning Brush Set', 9],
     ['Shisha Tray', 16], ['Ash Tray', 11], ['Carry Case', 49], ['Charcoal Holder', 13],
-  ],
-  vapes: [
-    ...['Blue Razz Ice', 'Mint', 'Watermelon Ice', 'Mango', 'Grape'].map(f => [`${f}, 60K puffs`, 38]),
-    ...['Peach Ice', 'Strawberry'].map(f => [`${f}, 12K puffs`, 18]),
   ],
 }
 

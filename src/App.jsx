@@ -9,6 +9,7 @@ import Why from './components/Why'
 import Modal from './components/Modal'
 import Cart from './components/Cart'
 import Footer from './components/Footer'
+import AgeGate from './components/AgeGate'
 
 const Admin = lazy(() => import('./admin/Admin'))
 
@@ -20,6 +21,7 @@ function Shop() {
   const cart = useCart(products)
   return (
     <>
+     <AgeGate />
       <Header count={cart.count} onCart={() => setCartOpen(true)} />
       <main>
         <Hero />

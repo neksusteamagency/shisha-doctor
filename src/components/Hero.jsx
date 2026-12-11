@@ -3,7 +3,7 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero-text">
         <h1>Everything your shisha needs, chosen with care.</h1>
-        <p>Shisha, hoses, bowls, herbal tobacco, charcoal, vapes and every accessory in between. Order for delivery in Scarborough or message us on WhatsApp.</p>
+        <p>Shisha, hoses, bowls, herbal tobacco, charcoal and every accessory in between. Order for delivery in Scarborough or message us on WhatsApp.</p>
         <a className="btn" href="#products">Browse products</a>
       </div>
       <svg className="hookah" viewBox="0 0 260 440" role="img" aria-label="Gold line drawing of a shisha">

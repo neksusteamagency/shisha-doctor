@@ -1,10 +1,10 @@
 // Edit these once: used by the cart checkout, WhatsApp buttons and footer.
 export const store = {
   name: 'Shisha Doctor',
-  whatsapp: '15551234567', // country code + number, digits only
-  phone: '+1 555 123 4567',
-  address: 'Your street address, City',
-  hours: 'Daily, 12:00 to 00:00',
+  whatsapp: '14375223980', // country code + number, digits only
+  phone: '+1 437 522 3980',
+  address: '2995 Sheppard Ave E, Scarborough\n ON M1T 3J5',
+  hours: 'Daily, 11:00 to 10:00',
   instagram: 'https://instagram.com/yourpage',
   delivery: 15, // CAD
   area: 'Scarborough',
